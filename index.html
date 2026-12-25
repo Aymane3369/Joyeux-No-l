@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Joyeux Noël ❤️</title>
 
+<!-- ===== Aperçu lors du partage (Open Graph / réseaux sociaux) ===== -->
+<meta property="og:title" content="Joyeux Noël ❤️">
+<meta property="og:description" content="En cette belle fête de Noël, je vous souhaite beaucoup de bonheur, une excellente santé, de la paix et de la sérénité.">
+<meta property="og:type" content="website">
+<!-- Remplacez par l'URL d'une image hébergée en ligne (idéal : 1200 x 630 px) -->
+<meta property="og:image" content="https://exemple.com/noel-preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#071c19">
+
 <style>
 * {
   margin: 0;
@@ -115,23 +124,13 @@ h1 {
   font-size: 18px;
 }
 
-.pdf-button {
-  display: inline-block;
-  margin-top: 25px;
-  padding: 16px 25px;
-  border-radius: 35px;
-  background: linear-gradient(135deg, #f8df9b, #c99b3b);
-  color: #17352b;
-  font-weight: bold;
-  font-size: 16px;
-  text-decoration: none;
-  box-shadow: 0 0 20px rgba(255,215,120,.35);
-  transition: .3s;
-}
-
-.pdf-button:hover {
-  transform: scale(1.06);
-  box-shadow: 0 0 30px gold;
+/* ===== Zone de boutons ===== */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
 }
 
 button {
@@ -142,18 +141,213 @@ button {
   border-radius: 30px;
   font-size: 15px;
   font-weight: bold;
-  margin-top: 25px;
   cursor: pointer;
+  transition: .25s;
 }
 
 button:hover {
   background: #ffe4a0;
 }
 
+.pdf-button {
+  display: inline-block;
+  padding: 15px 25px;
+  border-radius: 35px;
+  background: linear-gradient(135deg, #f8df9b, #c99b3b);
+  color: #17352b;
+  font-weight: bold;
+  font-size: 15px;
+  text-decoration: none;
+  box-shadow: 0 0 20px rgba(255,215,120,.35);
+  transition: .3s;
+}
+
+.pdf-button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 30px gold;
+}
+
 .footer {
   margin-top: 25px;
   color: #c5b68f;
   font-size: 12px;
+}
+
+/* ===== Panneau de partage ===== */
+.share-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 15, 13, .82);
+  backdrop-filter: blur(6px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 50;
+  padding: 20px;
+}
+
+.share-overlay.active { display: flex; }
+
+.share-panel {
+  width: 100%;
+  max-width: 390px;
+  background: linear-gradient(145deg, rgba(20,54,43,.99), rgba(5,25,23,.99));
+  border: 1px solid #d6b66d;
+  border-radius: 24px;
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: 0 0 45px rgba(255,215,120,.25);
+  animation: pop .25s ease-out;
+}
+
+@keyframes pop {
+  from { transform: scale(.9); opacity: 0; }
+  to   { transform: scale(1);  opacity: 1; }
+}
+
+.share-panel h3 {
+  color: #f5d58b;
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.share-sub {
+  color: #c5b68f;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.share-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.share-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px 10px;
+  border-radius: 14px;
+  border: 1px solid #e8c98c;
+  background: rgba(255,215,120,.08);
+  color: #f5d58b;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  transition: .25s;
+}
+
+.share-item:hover {
+  background: rgba(255,215,120,.22);
+  transform: translateY(-2px);
+}
+
+.share-panel button {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.share-close {
+  margin-top: 10px !important;
+  background: transparent !important;
+  color: #c5b68f !important;
+  border-color: #6f6547 !important;
+}
+
+.share-close:hover {
+  background: rgba(255,255,255,.06) !important;
+}
+
+/* =======================================================
+   GRAND ÉCRAN (version ordinateur)
+   ======================================================= */
+@media (min-width: 900px) {
+
+  body {
+    padding: 60px 40px;
+  }
+
+  .card {
+    max-width: 720px;
+    padding: 60px 55px;
+    border-radius: 35px;
+    box-shadow: 0 0 70px rgba(255, 215, 120, .22);
+  }
+
+  .top {
+    font-size: 62px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-size: 54px;
+    margin-bottom: 16px;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    letter-spacing: 3px;
+    margin-bottom: 32px;
+  }
+
+  .divider {
+    font-size: 26px;
+    margin: 28px 0;
+  }
+
+  .message {
+    font-size: 19px;
+    line-height: 2;
+  }
+
+  .tree {
+    font-size: 85px;
+    margin: 35px 0 15px;
+  }
+
+  .signature {
+    font-size: 22px;
+    margin-top: 28px;
+  }
+
+  .actions {
+    gap: 16px;
+    margin-top: 38px;
+  }
+
+  button,
+  .pdf-button {
+    padding: 16px 28px;
+    font-size: 16px;
+  }
+
+  .footer {
+    margin-top: 34px;
+    font-size: 13px;
+    letter-spacing: 1px;
+  }
+
+  .share-panel {
+    max-width: 440px;
+    padding: 36px 32px;
+  }
+
+  .share-panel h3 { font-size: 26px; }
+  .share-sub { font-size: 14px; }
+  .share-item { padding: 16px 12px; font-size: 15px; }
+}
+
+@media (min-width: 1200px) {
+
+  .card {
+    max-width: 820px;
+    padding: 70px 70px;
+  }
+
+  h1 { font-size: 64px; }
+  .message { font-size: 20px; }
+  .tree { font-size: 100px; }
 }
 </style>
 </head>
@@ -209,24 +403,41 @@ button:hover {
     Avec toute mon affection ❤️
   </div>
 
-  <button onclick="copyMessage()">
-    📩 Copier le message
-  </button>
-
-  <button id="musicBtn" onclick="toggleMusic()">
-    🎵 Écouter la musique
-  </button>
-
-  <a href="Joyeux-No%C3%ABl.PDF"
-     target="_blank"
-     class="pdf-button">
-     🎁 Ouvrir ma carte de Noël
-  </a>
+  <div class="actions">
+    <button onclick="copyMessage()">📩 Copier le message</button>
+    <button onclick="shareCard()">📤 Partager</button>
+    <button id="musicBtn" onclick="toggleMusic()">🎵 Écouter la musique</button>
+    <a href="Joyeux-No%C3%ABl.PDF"
+       target="_blank"
+       class="pdf-button">
+       🎁 Ouvrir ma carte
+    </a>
+  </div>
 
   <div class="footer">
     ✨ PAIX • AMOUR • BONHEUR • SANTÉ ✨
   </div>
 
+</div>
+
+<!-- ===== Panneau de partage ===== -->
+<div class="share-overlay" id="shareOverlay" onclick="closeSharePanel(event)">
+  <div class="share-panel" onclick="event.stopPropagation()">
+
+    <h3>Partager la carte 🎁</h3>
+    <p class="share-sub">Envoyez un peu de joie autour de vous</p>
+
+    <div class="share-grid">
+      <a id="shareWhatsapp" class="share-item" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a id="shareFacebook" class="share-item" target="_blank" rel="noopener">📘 Facebook</a>
+      <a id="shareEmail"    class="share-item">✉️ E-mail</a>
+      <a id="shareSms"      class="share-item">📱 SMS</a>
+    </div>
+
+    <button onclick="copyLink()">🔗 Copier le lien</button>
+    <button class="share-close" onclick="closeSharePanel()">Fermer</button>
+
+  </div>
 </div>
 
 <script>
@@ -296,7 +507,6 @@ function ensureCtx() {
   return audioCtx;
 }
 
-// Programme la mélodie à partir de startTime ; renvoie l'heure de fin
 function scheduleMelody(master, startTime) {
   let t = startTime;
 
@@ -306,7 +516,7 @@ function scheduleMelody(master, startTime) {
     if (note !== '-') {
       const f = FREQ[note];
 
-      // Voix principale (timbre "boîte à musique")
+      // Voix principale
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = 'triangle';
@@ -318,7 +528,7 @@ function scheduleMelody(master, startTime) {
       osc.start(t);
       osc.stop(t + dur);
 
-      // Petite étincelle à l'octave supérieure
+      // Étincelle à l'octave
       const osc2 = audioCtx.createOscillator();
       const g2 = audioCtx.createGain();
       osc2.type = 'sine';
@@ -348,7 +558,6 @@ function toggleMusic() {
   const btn = document.getElementById('musicBtn');
 
   if (musicPlaying) {
-    // --- ARRÊT ---
     musicPlaying = false;
     clearTimeout(loopTimer);
 
@@ -366,11 +575,10 @@ function toggleMusic() {
     btn.textContent = '🎵 Écouter la musique';
 
   } else {
-    // --- LECTURE ---
     ensureCtx();
 
     musicMaster = audioCtx.createGain();
-    musicMaster.gain.value = 0.22;          // volume global (0 → 1)
+    musicMaster.gain.value = 0.22;
     musicMaster.connect(audioCtx.destination);
 
     musicPlaying = true;
@@ -397,6 +605,63 @@ Je vous souhaite un merveilleux Noël, rempli de bonheur et d'amour. ❤️🎅�
     .then(() => alert("Message copié avec succès ! ❤️"))
     .catch(() => alert("Veuillez sélectionner et copier le message."));
 }
+
+
+/* ===================================================
+   4) PARTAGE
+   =================================================== */
+const SHARE_TEXT = "🎄❤️ Joyeux Noël à vous !";
+
+function shareCard() {
+  const url = window.location.href;
+
+  // Partage natif du téléphone (Android / iOS) si disponible
+  if (navigator.share) {
+    navigator.share({
+      title: "Joyeux Noël ❤️",
+      text: SHARE_TEXT,
+      url: url
+    }).catch(() => { /* l'utilisateur a annulé */ });
+  } else {
+    openSharePanel();
+  }
+}
+
+function openSharePanel() {
+  const url  = window.location.href;
+  const full = SHARE_TEXT + " " + url;
+
+  document.getElementById('shareWhatsapp').href =
+    "https://wa.me/?text=" + encodeURIComponent(full);
+
+  document.getElementById('shareFacebook').href =
+    "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
+
+  document.getElementById('shareEmail').href =
+    "mailto:?subject=" + encodeURIComponent("Joyeux Noël ❤️") +
+    "&body=" + encodeURIComponent(full);
+
+  document.getElementById('shareSms').href =
+    "sms:?&body=" + encodeURIComponent(full);
+
+  document.getElementById('shareOverlay').classList.add('active');
+}
+
+function closeSharePanel(e) {
+  if (e && e.target !== e.currentTarget) return;
+  document.getElementById('shareOverlay').classList.remove('active');
+}
+
+function copyLink() {
+  navigator.clipboard.writeText(window.location.href)
+    .then(() => alert("Lien copié ! 🔗"))
+    .catch(() => alert("Copiez le lien : " + window.location.href));
+}
+
+// Fermer avec la touche Échap
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeSharePanel();
+});
 
 </script>
 
