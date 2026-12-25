@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joyeux Noël ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Georgia, serif;
+  background:
+    radial-gradient(circle at top, #285b4a, #071c19 75%);
+  color: white;
+  overflow-x: hidden;
+  padding: 25px 15px;
+}
+
+.snow {
+  position: fixed;
+  top: -20px;
+  color: white;
+  animation: fall linear infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+.card {
+  width: 100%;
+  max-width: 470px;
+  padding: 35px 25px;
+  text-align: center;
+  border: 1px solid #d6b66d;
+  border-radius: 25px;
+  background: linear-gradient(
+    145deg,
+    rgba(20, 54, 43, .97),
+    rgba(5, 25, 23, .98)
+  );
+  box-shadow: 0 0 40px rgba(255, 215, 120, .18);
+  position: relative;
+  z-index: 3;
+}
+
+.top {
+  font-size: 45px;
+  margin-bottom: 15px;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { filter: drop-shadow(0 0 3px gold); }
+  to { filter: drop-shadow(0 0 18px gold); }
+}
+
+h1 {
+  color: #f5d58b;
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: #e8c98c;
+  font-size: 15px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.divider {
+  color: #e8c98c;
+  font-size: 22px;
+  margin: 20px 0;
+}
+
+.message {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #fff8e9;
+}
+
+.message strong {
+  color: #f5d58b;
+}
+
+.tree {
+  font-size: 55px;
+  margin: 25px 0 10px;
+  animation: sway 3s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+.signature {
+  color: #f5d58b;
+  font-style: italic;
+  margin-top: 20px;
+  font-size: 18px;
+}
+
+.pdf-button {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 16px 25px;
+  border-radius: 35px;
+  background: linear-gradient(135deg, #f8df9b, #c99b3b);
+  color: #17352b;
+  font-weight: bold;
+  font-size: 16px;
+  text-decoration: none;
+  box-shadow: 0 0 20px rgba(255,215,120,.35);
+  transition: .3s;
+}
+
+.pdf-button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 30px gold;
+}
+
+button {
+  border: 1px solid #e8c98c;
+  background: #d3a94d;
+  color: #17352b;
+  padding: 13px 22px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: bold;
+  margin-top: 25px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ffe4a0;
+}
+
+.footer {
+  margin-top: 25px;
+  color: #c5b68f;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <div class="top">✨ 🎄 ✨</div>
+
+  <h1>Joyeux Noël</h1>
+
+  <div class="subtitle">
+    AVEC TOUTE MON AFFECTION ❤️
+  </div>
+
+  <div class="divider">❧ ❦ ❧</div>
+
+  <div class="message">
+
+    <p><strong>Joyeux Noël à vous !</strong></p>
+
+    <br>
+
+    En cette belle fête de Noël, je vous souhaite
+    beaucoup de bonheur, une excellente santé,
+    de la paix et de la sérénité.
+
+    <br><br>
+
+    Que vos journées soient remplies de joie,
+    d'amour et de beaux moments de partage.
+
+    <br><br>
+
+    Merci pour tout.
+
+    <br><br>
+
+    Que Dieu vous protège, vous accorde une
+    longue vie et vous comble de Ses bénédictions.
+
+    <br><br>
+
+    Je vous souhaite un merveilleux Noël,
+    rempli de bonheur et d'amour. ❤️
+
+  </div>
+
+  <div class="tree">🎄</div>
+
+  <div class="signature">
+    Avec toute mon affection ❤️
+  </div>
+
+  <button onclick="copyMessage()">
+    📩 Copier le message
+  </button>
+
+  <button id="musicBtn" onclick="toggleMusic()">
+    🎵 Écouter la musique
+  </button>
+
+  <a href="Joyeux-No%C3%ABl.PDF"
+     target="_blank"
+     class="pdf-button">
+     🎁 Ouvrir ma carte de Noël
+  </a>
+
+  <div class="footer">
+    ✨ PAIX • AMOUR • BONHEUR • SANTÉ ✨
+  </div>
+
+</div>
+
+<script>
+
+/* ===================================================
+   1) FLOCONS DE NEIGE
+   =================================================== */
+function createSnow() {
+  const snow = document.createElement("div");
+  snow.className = "snow";
+  snow.textContent = Math.random() > 0.5 ? "❄" : "✦";
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.fontSize = (10 + Math.random() * 16) + "px";
+  snow.style.opacity = Math.random();
+  snow.style.animationDuration = (5 + Math.random() * 8) + "s";
+
+  document.body.appendChild(snow);
+
+  setTimeout(() => snow.remove(), 14000);
+}
+
+setInterval(createSnow, 250);
+
+
+/* ===================================================
+   2) MUSIQUE : "Jingle Bells" (boîte à musique)
+   =================================================== */
+const FREQ = {
+  C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23,
+  G4: 392.00, A4: 440.00, B4: 493.88,
+  C5: 523.25, D5: 587.33, E5: 659.25
+};
+
+// [note, durée en temps]  —  "-" = silence
+const MELODY = [
+  ['E4',1],['E4',1],['E4',1],['-',1],
+  ['E4',1],['E4',1],['E4',1],['-',1],
+  ['E4',1],['G4',1],['C4',1],['D4',1],
+  ['E4',4],
+  ['F4',1],['F4',1],['F4',1],['F4',1],
+  ['F4',1],['E4',1],['E4',1],['E4',1],
+  ['E4',1],['D4',1],['D4',1],['E4',1],
+  ['D4',1],['-',1],['G4',1],['-',1],
+
+  ['E4',1],['E4',1],['E4',1],['-',1],
+  ['E4',1],['E4',1],['E4',1],['-',1],
+  ['E4',1],['G4',1],['C4',1],['D4',1],
+  ['E4',4],
+  ['F4',1],['F4',1],['F4',1],['F4',1],
+  ['F4',1],['E4',1],['E4',1],['E4',1],
+  ['G4',1],['G4',1],['F4',1],['D4',1],
+  ['C4',4]
+];
+
+const BEAT = 0.42;          // durée d'un temps (secondes)
+
+let audioCtx = null;
+let musicMaster = null;
+let musicPlaying = false;
+let loopTimer = null;
+
+function ensureCtx() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+// Programme la mélodie à partir de startTime ; renvoie l'heure de fin
+function scheduleMelody(master, startTime) {
+  let t = startTime;
+
+  MELODY.forEach(([note, beats]) => {
+    const dur = beats * BEAT;
+
+    if (note !== '-') {
+      const f = FREQ[note];
+
+      // Voix principale (timbre "boîte à musique")
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = f;
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.9, t + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.9);
+      osc.connect(gain).connect(master);
+      osc.start(t);
+      osc.stop(t + dur);
+
+      // Petite étincelle à l'octave supérieure
+      const osc2 = audioCtx.createOscillator();
+      const g2 = audioCtx.createGain();
+      osc2.type = 'sine';
+      osc2.frequency.value = f * 2;
+      g2.gain.setValueAtTime(0.0001, t);
+      g2.gain.exponentialRampToValueAtTime(0.18, t + 0.02);
+      g2.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.6);
+      osc2.connect(g2).connect(master);
+      osc2.start(t);
+      osc2.stop(t + dur);
+    }
+
+    t += dur;
+  });
+
+  return t;
+}
+
+function loopMusic() {
+  if (!musicPlaying) return;
+  const end = scheduleMelody(musicMaster, audioCtx.currentTime + 0.15);
+  const delay = Math.max(0, (end - audioCtx.currentTime) * 1000) + 600;
+  loopTimer = setTimeout(loopMusic, delay);
+}
+
+function toggleMusic() {
+  const btn = document.getElementById('musicBtn');
+
+  if (musicPlaying) {
+    // --- ARRÊT ---
+    musicPlaying = false;
+    clearTimeout(loopTimer);
+
+    if (musicMaster) {
+      const now = audioCtx.currentTime;
+      musicMaster.gain.cancelScheduledValues(now);
+      musicMaster.gain.setValueAtTime(musicMaster.gain.value, now);
+      musicMaster.gain.linearRampToValueAtTime(0, now + 0.3);
+
+      const m = musicMaster;
+      setTimeout(() => { try { m.disconnect(); } catch (e) {} }, 500);
+      musicMaster = null;
+    }
+
+    btn.textContent = '🎵 Écouter la musique';
+
+  } else {
+    // --- LECTURE ---
+    ensureCtx();
+
+    musicMaster = audioCtx.createGain();
+    musicMaster.gain.value = 0.22;          // volume global (0 → 1)
+    musicMaster.connect(audioCtx.destination);
+
+    musicPlaying = true;
+    loopMusic();
+
+    btn.textContent = '🔇 Couper la musique';
+  }
+}
+
+
+/* ===================================================
+   3) COPIER LE MESSAGE
+   =================================================== */
+function copyMessage() {
+  const message = `🎄❤️ Joyeux Noël à vous !
+
+En cette belle fête de Noël, je vous souhaite beaucoup de bonheur, une excellente santé, de la paix et de la sérénité. Que vos journées soient remplies de joie, d'amour et de beaux moments de partage.
+
+Merci pour tout. Que Dieu vous protège, vous accorde une longue vie et vous comble de Ses bénédictions.
+
+Je vous souhaite un merveilleux Noël, rempli de bonheur et d'amour. ❤️🎅✨`;
+
+  navigator.clipboard.writeText(message)
+    .then(() => alert("Message copié avec succès ! ❤️"))
+    .catch(() => alert("Veuillez sélectionner et copier le message."));
+}
+
+</script>
+
+</body>
+</html>
